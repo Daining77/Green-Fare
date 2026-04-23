@@ -1,0 +1,238 @@
+{
+  "demo_meta": {
+    "project": "Green Fare Pickup Route Demo",
+    "version": "v1_fixed_dataset",
+    "city": "San Francisco",
+    "origin_options": [
+      {
+        "id": "cca_current_hooper",
+        "label": "CCA campus (8th St demo origin)",
+        "address": "145 Hooper Street, San Francisco, CA 94107",
+        "use_case": "Best if you want continuity with your current SOMA / 8th Street flow"
+      },
+      {
+        "id": "cca_current_hooper",
+        "label": "CCA campus",
+        "address": "145 Hooper St, San Francisco, CA 94107",
+        "use_case": "Best if you want to align with the current official campus address"
+      }
+    ],
+    "default_origin_id": "cca_current_hooper",
+    "gf_score_explanation": "Green Fare score combines route mode, estimated emissions, and reward value.",
+    "notes": [
+      "Use fixed addresses for the graduation-show build to avoid demo failure.",
+      "You can deep-link directly to Apple Maps or Google Maps using address strings.",
+      "The fields popularity_signal and rating_signal are curated for demo storytelling, not live platform ratings."
+    ]
+  },
+  "restaurants_nearby_for_pickup_demo": [
+    {
+      "id": "sizzling_pot_king",
+      "name": "Sizzling Pot King",
+      "address": "139 8th St, San Francisco, CA 94103",
+      "district": "SOMA",
+      "cuisine": "Chinese / dry pot",
+      "distance_tier": "nearby",
+      "demo_role": "primary pickup demo candidate",
+      "greenfare_tags": [
+        "pickup-friendly",
+        "route-comparison candidate",
+        "low-friction nearby destination"
+      ],
+      "popularity_signal": "current demo anchor",
+      "rating_signal": "user-selected demo restaurant"
+    },
+    {
+      "id": "ushi_taro_ramen_soma",
+      "name": "Ushi Taro Ramen SOMA",
+      "address": "343 8th St, San Francisco, CA 94103",
+      "district": "SOMA",
+      "cuisine": "Japanese / ramen",
+      "distance_tier": "nearby",
+      "demo_role": "secondary pickup demo candidate",
+      "greenfare_tags": [
+        "pickup-friendly",
+        "walkable-from-demo-origin",
+        "route-comparison candidate"
+      ],
+      "popularity_signal": "strong local niche pick",
+      "rating_signal": "good contrast against other nearby options"
+    },
+    {
+      "id": "new_burma",
+      "name": "New Burma",
+      "address": "659 Townsend St, San Francisco, CA 94103",
+      "district": "SOMA / Mission Bay edge",
+      "cuisine": "Burmese",
+      "distance_tier": "nearby",
+      "demo_role": "great for a greener-menu story",
+      "greenfare_tags": [
+        "pickup-friendly",
+        "veg-forward options",
+        "good for low-carbon menu framing"
+      ],
+      "popularity_signal": "local favorite",
+      "rating_signal": "good for sustainable menu narrative"
+    },
+    {
+      "id": "okane",
+      "name": "Okane",
+      "address": "669 Townsend St, San Francisco, CA 94103",
+      "district": "SOMA / Mission Bay edge",
+      "cuisine": "Japanese / izakaya / sushi",
+      "distance_tier": "nearby",
+      "demo_role": "high-signal nearby restaurant",
+      "greenfare_tags": [
+        "pickup-friendly",
+        "premium nearby option",
+        "good for contrast in discount logic"
+      ],
+      "popularity_signal": "Michelin Bib Gourmand",
+      "rating_signal": "high-signal"
+    },
+    {
+      "id": "hk_lounge_bistro",
+      "name": "HK Lounge Bistro",
+      "address": "1136 Folsom St, San Francisco, CA 94103",
+      "district": "SOMA",
+      "cuisine": "Dim sum / Cantonese",
+      "distance_tier": "nearby",
+      "demo_role": "high-signal Chinese option",
+      "greenfare_tags": [
+        "pickup-friendly",
+        "high-recognition",
+        "good for comparing route options"
+      ],
+      "popularity_signal": "Michelin-listed",
+      "rating_signal": "high-signal"
+    },
+    {
+      "id": "delancey_street_restaurant",
+      "name": "Delancey Street Restaurant",
+      "address": "600 The Embarcadero, San Francisco, CA 94107",
+      "district": "Embarcadero",
+      "cuisine": "American",
+      "distance_tier": "medium",
+      "demo_role": "farther pickup comparison",
+      "greenfare_tags": [
+        "pickup option",
+        "good for transit vs bike comparison",
+        "longer route example"
+      ],
+      "popularity_signal": "well-known SF institution",
+      "rating_signal": "good distance contrast"
+    },
+    {
+      "id": "yank_sing_spear",
+      "name": "Yank Sing (Spear St)",
+      "address": "101 Spear St, San Francisco, CA 94105",
+      "district": "Financial District / Rincon",
+      "cuisine": "Dim sum / Chinese",
+      "distance_tier": "medium",
+      "demo_role": "recognizable city destination",
+      "greenfare_tags": [
+        "pickup option",
+        "high-recognition",
+        "good for transit comparison"
+      ],
+      "popularity_signal": "Michelin-recognized SF classic",
+      "rating_signal": "high-signal"
+    }
+  ],
+  "sf_high_signal_restaurants": [
+    {
+      "id": "benu",
+      "name": "Benu",
+      "address": "22 Hawthorne St, San Francisco, CA 94105",
+      "district": "SOMA",
+      "cuisine": "Asian contemporary",
+      "distance_tier": "medium",
+      "demo_role": "premium / destination option",
+      "greenfare_tags": [
+        "destination dining",
+        "high-status route example",
+        "good for showing that Green Fare is not only for casual food"
+      ],
+      "popularity_signal": "Michelin 3-star",
+      "rating_signal": "very high-signal"
+    },
+    {
+      "id": "four_kings",
+      "name": "Four Kings",
+      "address": "710 Commercial St, San Francisco, CA 94108",
+      "district": "Chinatown",
+      "cuisine": "Chinese",
+      "distance_tier": "farther",
+      "demo_role": "buzzier citywide destination",
+      "greenfare_tags": [
+        "destination dining",
+        "strong popularity narrative",
+        "good for route discount storytelling"
+      ],
+      "popularity_signal": "Michelin-listed and currently buzzy",
+      "rating_signal": "high-signal"
+    },
+    {
+      "id": "trestle",
+      "name": "Trestle",
+      "address": "531 Jackson St, San Francisco, CA 94133",
+      "district": "North Beach / Jackson Square edge",
+      "cuisine": "Contemporary",
+      "distance_tier": "farther",
+      "demo_role": "Bib Gourmand city option",
+      "greenfare_tags": [
+        "destination dining",
+        "good value signal",
+        "good for transit or biking route comparison"
+      ],
+      "popularity_signal": "Michelin Bib Gourmand",
+      "rating_signal": "high-signal"
+    },
+    {
+      "id": "san_ho_won",
+      "name": "San Ho Won",
+      "address": "2170 Bryant St, San Francisco, CA 94110",
+      "district": "Mission",
+      "cuisine": "Korean BBQ",
+      "distance_tier": "farther",
+      "demo_role": "popular eastward destination",
+      "greenfare_tags": [
+        "destination dining",
+        "strong route comparison case",
+        "good for bike/transit contrast"
+      ],
+      "popularity_signal": "Michelin-starred / high recognition",
+      "rating_signal": "high-signal"
+    }
+  ],
+  "route_mode_presets": [
+    {
+      "mode": "walk",
+      "carbon_grams": 0,
+      "gf_score_range": [92, 100],
+      "discount_range_usd": [2.0, 3.0],
+      "label": "lowest carbon"
+    },
+    {
+      "mode": "bike",
+      "carbon_grams": 0,
+      "gf_score_range": [85, 95],
+      "discount_range_usd": [1.25, 2.25],
+      "label": "very low carbon"
+    },
+    {
+      "mode": "transit",
+      "carbon_grams": 80,
+      "gf_score_range": [65, 85],
+      "discount_range_usd": [0.5, 1.5],
+      "label": "moderate carbon"
+    },
+    {
+      "mode": "drive",
+      "carbon_grams": 220,
+      "gf_score_range": [35, 60],
+      "discount_range_usd": [0.0, 0.5],
+      "label": "highest carbon"
+    }
+  ]
+}

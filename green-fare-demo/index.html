@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashly — Food Delivery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-outer">
+  <div class="app-container" id="app">
+
+    <!-- ============================================================
+         SCREEN 1: HOME
+    ============================================================ -->
+    <section class="screen" id="screen-home">
+      <header class="app-header">
+        <div class="header-inner">
+          <div class="header-left">
+            <span class="app-logo">dashly</span>
+            <button class="location-btn">
+              <svg width="11" height="14" viewBox="0 0 11 14" fill="none">
+                <path d="M5.5 0C3.02 0 1 2.02 1 4.5c0 3.38 4.5 8.5 4.5 8.5S10 7.88 10 4.5C10 2.02 7.98 0 5.5 0zm0 6.1a1.6 1.6 0 110-3.2 1.6 1.6 0 010 3.2z" fill="currentColor"/>
+              </svg>
+              <span>CCA Campus, SF</span>
+              <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
+                <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+          <button class="icon-btn cart-icon-btn" id="home-cart-btn">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <path d="M7.5 3.5L5 8.5v9a1.5 1.5 0 001.5 1.5h9a1.5 1.5 0 001.5-1.5v-9L14.5 3.5H7.5z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M5 8.5h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M14.5 11.5a3.5 3.5 0 01-7 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span class="cart-badge hidden" id="cart-badge-home">0</span>
+          </button>
+        </div>
+      </header>
+      <div class="screen-scroll">
+        <div class="gf-status-bar">
+          <div class="gf-status-left">
+            <span class="gf-pulse-dot"></span>
+            <span class="gf-status-name">Green Fare</span>
+            <span class="gf-status-desc">Sustainability layer active</span>
+          </div>
+          <div class="gf-status-right">
+            <span class="gf-pts-count">220 pts</span>
+          </div>
+        </div>
+        <div class="search-wrap">
+          <div class="search-field">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <circle cx="7" cy="7" r="5" stroke="#9CA3AF" stroke-width="1.5"/>
+              <path d="M11 11l3.5 3.5" stroke="#9CA3AF" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span class="search-placeholder">Search restaurants or dishes</span>
+          </div>
+        </div>
+        <div class="filter-scroll-wrap">
+          <div class="filter-chips" id="filter-chips">
+            <button class="chip chip--active" data-filter="all">All</button>
+            <button class="chip chip--gf" data-filter="green-fare">
+              <svg width="11" height="13" viewBox="0 0 11 13" fill="none">
+                <path d="M5.5 1C3 1 1 3 1 5.5c0 1.5 1 3 2.5 4L5.5 12l2-2.5C9 8.5 10 7 10 5.5 10 3 8 1 5.5 1z" fill="currentColor"/>
+              </svg>
+              Green Fare
+            </button>
+            <button class="chip" data-filter="low-carbon">Low Carbon</button>
+            <button class="chip" data-filter="plant-based">Plant-Based</button>
+            <button class="chip" data-filter="low-packaging">Low Packaging</button>
+            <button class="chip" data-filter="walk-pickup">Pickup</button>
+          </div>
+        </div>
+        <div class="section-row">
+          <h2 class="section-title">Nearby restaurants</h2>
+          <span class="section-count" id="restaurant-count">5 places</span>
+        </div>
+        <div class="restaurant-list" id="restaurant-list"></div>
+        <div class="bottom-spacer"></div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         SCREEN 2: RESTAURANT DETAIL / MENU
+    ============================================================ -->
+    <section class="screen hidden" id="screen-restaurant">
+      <header class="app-header app-header--light">
+        <div class="header-inner">
+          <button class="back-btn" id="restaurant-back-btn">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M13 15.5L7.5 10 13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <span class="header-title" id="restaurant-header-title">The Green Bowl</span>
+          <button class="icon-btn cart-icon-btn" id="restaurant-cart-btn">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <path d="M7.5 3.5L5 8.5v9a1.5 1.5 0 001.5 1.5h9a1.5 1.5 0 001.5-1.5v-9L14.5 3.5H7.5z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M5 8.5h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M14.5 11.5a3.5 3.5 0 01-7 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span class="cart-badge hidden" id="cart-badge-restaurant">0</span>
+          </button>
+        </div>
+      </header>
+      <div class="screen-scroll" id="restaurant-scroll">
+        <div class="restaurant-hero" id="restaurant-hero">
+          <div class="hero-img" id="hero-img">
+            <span class="hero-emoji" id="hero-emoji">🥗</span>
+            <div class="hero-gf-badge" id="hero-gf-badge">
+              <svg width="10" height="12" viewBox="0 0 10 12" fill="none">
+                <path d="M5 0.5C2.8 0.5 1 2.3 1 4.5c0 1.4.9 2.8 2.3 3.8L5 11l1.7-2.7C8.1 7.3 9 5.9 9 4.5 9 2.3 7.2 0.5 5 0.5z" fill="white"/>
+              </svg>
+              <span id="hero-gf-score">94</span>
+            </div>
+          </div>
+          <div class="hero-info">
+            <h1 class="hero-name" id="hero-name">The Green Bowl</h1>
+            <div class="hero-meta" id="hero-meta">
+              <span class="meta-star">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path d="M6 1l1.3 2.6 2.9.4-2.1 2 .5 2.9L6 7.4 3.4 8.9l.5-2.9L1.8 4l2.9-.4z" fill="#F59E0B"/>
+                </svg>
+                <span id="hero-rating">4.8</span>
+                <span class="meta-dim" id="hero-reviews">(342)</span>
+              </span>
+              <span class="meta-sep">·</span>
+              <span id="hero-cuisine">Salads &amp; Bowls</span>
+              <span class="meta-sep">·</span>
+              <span id="hero-time">25–35 min</span>
+            </div>
+            <div class="hero-tags" id="hero-tags"></div>
+          </div>
+        </div>
+
+        <div class="content-block">
+          <h3 class="block-title">Delivery method</h3>
+          <div class="delivery-option-list" id="delivery-options">
+
+            <label class="delivery-option" id="opt-standard">
+              <input type="radio" name="delivery" value="standard" checked>
+              <div class="opt-card">
+                <div class="opt-icon opt-icon--car">
+                  <svg width="20" height="16" viewBox="0 0 20 16" fill="none">
+                    <rect x="1" y="5" width="13" height="8" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M14 8h3.5l1.5 2.5V14h-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    <circle cx="4.5" cy="14" r="1.8" stroke="currentColor" stroke-width="1.3"/>
+                    <circle cx="14.5" cy="14" r="1.8" stroke="currentColor" stroke-width="1.3"/>
+                    <path d="M2 5l2.5-4h7L13 5" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="opt-text">
+                  <span class="opt-name">Standard delivery</span>
+                  <span class="opt-detail">30–45 min · Courier by car</span>
+                </div>
+                <div class="opt-right">
+                  <span class="opt-gf-cost">+220g CO₂</span>
+                  <span class="opt-price">Free</span>
+                </div>
+              </div>
+            </label>
+
+            <label class="delivery-option" id="opt-bike">
+              <input type="radio" name="delivery" value="bike">
+              <div class="opt-card">
+                <div class="opt-icon opt-icon--bike">
+                  <svg width="22" height="16" viewBox="0 0 22 16" fill="none">
+                    <circle cx="5" cy="12" r="3.5" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="17" cy="12" r="3.5" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M5 12l4.5-9H14l3 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M11 3.5l1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    <circle cx="14" cy="2.5" r="1.5" fill="currentColor"/>
+                  </svg>
+                </div>
+                <div class="opt-text">
+                  <span class="opt-name">E-Bike delivery</span>
+                  <span class="opt-detail">40–50 min · Near-zero emission courier</span>
+                </div>
+                <div class="opt-right">
+                  <span class="opt-gf-save">−180g CO₂</span>
+                  <span class="opt-price">Free</span>
+                </div>
+              </div>
+            </label>
+
+            <label class="delivery-option" id="opt-walk">
+              <input type="radio" name="delivery" value="walk">
+              <div class="opt-card">
+                <div class="opt-icon opt-icon--walk">
+                  <svg width="14" height="22" viewBox="0 0 14 22" fill="none">
+                    <circle cx="7" cy="2.5" r="2" fill="currentColor"/>
+                    <path d="M7 5l-2 6 2.5 3M7 5l2 6-2.5 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5 11l-2.5 5M9 11l2.5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="opt-text">
+                  <span class="opt-name">Pickup</span>
+                  <span class="opt-detail">Walk, bike, or transit · Route selected after ordering</span>
+                  <a class="opt-address-link hidden" id="opt-pickup-address" href="#" target="_blank" rel="noopener"></a>
+                  <span class="opt-gf-hint">Lower-carbon pickup routes can unlock higher discounts.</span>
+                </div>
+                <div class="opt-right">
+                  <span class="opt-reward">up to $2.50 off</span>
+                  <span class="opt-gf-save">up to −220g CO₂</span>
+                </div>
+              </div>
+            </label>
+
+          </div>
+        </div>
+
+        <div class="content-block">
+          <h3 class="block-title">Popular items</h3>
+          <div class="menu-list" id="menu-list"></div>
+        </div>
+
+        <div class="content-block" id="packaging-block">
+          <h3 class="block-title">Packaging</h3>
+          <p class="block-subtitle">Choose how your order is packaged</p>
+          <div class="packaging-list" id="packaging-options">
+            <label class="pkg-option" id="pkg-default">
+              <input type="radio" name="packaging" value="default" checked>
+              <div class="pkg-card">
+                <div class="pkg-icon">📦</div>
+                <div class="pkg-text">
+                  <span class="pkg-name">Standard packaging</span>
+                  <span class="pkg-detail">Single-use containers and wrap</span>
+                </div>
+                <div class="pkg-tag pkg-tag--neutral">baseline</div>
+              </div>
+            </label>
+            <label class="pkg-option" id="pkg-reduced">
+              <input type="radio" name="packaging" value="reduced">
+              <div class="pkg-card">
+                <div class="pkg-icon">🗂️</div>
+                <div class="pkg-text">
+                  <span class="pkg-name">Reduced packaging</span>
+                  <span class="pkg-detail">Fewer layers, minimal plastic</span>
+                </div>
+                <div class="pkg-tag pkg-tag--low">−45g plastic</div>
+              </div>
+            </label>
+            <label class="pkg-option" id="pkg-reusable">
+              <input type="radio" name="packaging" value="reusable">
+              <div class="pkg-card">
+                <div class="pkg-icon">🫙</div>
+                <div class="pkg-text">
+                  <span class="pkg-name">Reusable container</span>
+                  <span class="pkg-detail">Sealed glass box · No plastic · Keep &amp; reuse</span>
+                </div>
+                <div class="pkg-tag pkg-tag--green">zero plastic</div>
+              </div>
+            </label>
+          </div>
+          <div class="reusable-explainer hidden" id="reusable-explainer">
+            <div class="explainer-body">
+              <span class="explainer-emoji">🫙</span>
+              <div class="explainer-text">
+                <strong>How it works</strong>
+                <p>Your order arrives in a sealed ceramic container. No plastic wrap needed. Keep it and reuse it.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-spacer-lg"></div>
+      </div>
+
+      <div class="impact-footer" id="impact-footer">
+        <div class="impact-bar">
+          <div class="impact-stat">
+            <span class="impact-val" id="impact-co2-val">—</span>
+            <span class="impact-lbl">CO₂ saved</span>
+          </div>
+          <div class="impact-divider"></div>
+          <div class="impact-stat">
+            <span class="impact-val" id="impact-pts-val">—</span>
+            <span class="impact-lbl">Green Points</span>
+          </div>
+          <button class="btn-view-cart" id="view-cart-btn">
+            View cart
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M5 2.5l5 4.5-5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         SCREEN 3: CART
+    ============================================================ -->
+    <section class="screen hidden" id="screen-cart">
+      <header class="app-header">
+        <div class="header-inner">
+          <button class="back-btn" id="cart-back-btn">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M13 15.5L7.5 10 13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <span class="header-title">Your cart</span>
+          <div class="header-spacer"></div>
+        </div>
+      </header>
+      <div class="screen-scroll">
+        <div class="empty-cart" id="empty-cart">
+          <div class="empty-icon">🛍️</div>
+          <p class="empty-title">Your cart is empty</p>
+          <p class="empty-sub">Add items from a restaurant to get started</p>
+          <button class="btn-secondary" id="browse-menu-btn">Browse menu</button>
+        </div>
+        <div id="cart-content" class="hidden">
+          <div class="cart-from">
+            <span class="cart-from-from">From</span>
+            <span class="cart-from-name" id="cart-from-name">The Green Bowl</span>
+          </div>
+          <div class="cart-items-list" id="cart-items-list"></div>
+          <div class="gf-module">
+            <div class="gf-module-header">
+              <div class="gf-module-label">
+                <svg width="13" height="15" viewBox="0 0 13 15" fill="none">
+                  <path d="M6.5 1C4 1 2 3 2 5.5c0 1.6 1 3.2 2.5 4.3L6.5 13l2-3.2C10 8.7 11 7.1 11 5.5 11 3 9 1 6.5 1z" fill="#2E7D52"/>
+                </svg>
+                <span>Green Fare summary</span>
+              </div>
+              <span class="gf-module-system-tag">system</span>
+            </div>
+            <div class="gf-module-metrics">
+              <div class="gf-metric"><span class="gf-metric-val" id="sum-co2">—</span><span class="gf-metric-lbl">CO₂ reduction</span></div>
+              <div class="gf-metric-sep"></div>
+              <div class="gf-metric"><span class="gf-metric-val" id="sum-pkg">—</span><span class="gf-metric-lbl">Packaging</span></div>
+              <div class="gf-metric-sep"></div>
+              <div class="gf-metric"><span class="gf-metric-val" id="sum-pts">—</span><span class="gf-metric-lbl">Green Points</span></div>
+            </div>
+            <div class="comparison-block">
+              <div class="comparison-row comparison-row--std">
+                <span class="cmp-label">Standard order</span>
+                <div class="cmp-tags" id="cmp-standard">
+                  <span class="cmp-tag cmp-tag--neutral">car delivery</span>
+                  <span class="cmp-tag cmp-tag--neutral">single-use pkg</span>
+                </div>
+              </div>
+              <div class="comparison-arrow-row">
+                <div class="comparison-line"></div>
+                <div class="comparison-arrow-icon">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M7 2v10M3.5 8.5L7 12l3.5-3.5" stroke="#2E7D52" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="comparison-line"></div>
+              </div>
+              <div class="comparison-row comparison-row--yours">
+                <span class="cmp-label cmp-label--green">Your selection</span>
+                <div class="cmp-tags" id="cmp-yours"></div>
+              </div>
+            </div>
+            <div class="reward-line hidden" id="reward-line">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <circle cx="7" cy="7" r="6" stroke="#2E7D52" stroke-width="1.3"/>
+                <path d="M4.5 7l2 2 3-3" stroke="#2E7D52" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span id="reward-text">Pickup · Route discount applied after confirmation</span>
+            </div>
+          </div>
+          <div class="pickup-route-note hidden" id="pickup-route-note">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <circle cx="7" cy="7" r="6" stroke="#1D4ED8" stroke-width="1.3"/>
+              <path d="M7 5v3" stroke="#1D4ED8" stroke-width="1.4" stroke-linecap="round"/>
+              <circle cx="7" cy="10" r="0.7" fill="#1D4ED8"/>
+            </svg>
+            You'll choose your pickup route and receive a discount after placing the order.
+          </div>
+          <div class="order-summary">
+            <h3 class="order-summary-title">Order summary</h3>
+            <div class="order-line"><span>Subtotal</span><span id="subtotal-val">$0.00</span></div>
+            <div class="order-line"><span>Delivery</span><span id="delivery-fee-val">$0.99</span></div>
+            <div class="order-line order-line--discount hidden" id="discount-line">
+              <span id="discount-label">Route discount</span>
+              <span id="discount-val">TBD</span>
+            </div>
+            <div class="order-line order-line--total"><span>Total</span><span id="total-val">$0.00</span></div>
+          </div>
+          <div class="bottom-spacer-lg"></div>
+        </div>
+      </div>
+      <div class="checkout-footer hidden" id="checkout-footer">
+        <button class="btn-checkout" id="place-order-btn">
+          Place order
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         SCREEN 4: POST-ORDER (Pickup or Delivery — dynamic content)
+    ============================================================ -->
+    <section class="screen hidden" id="screen-result">
+      <div class="screen-scroll result-scroll">
+
+        <!--
+          Top section: injected by renderResult() based on delivery type.
+          For pickup:  pickup code + status timeline + location + directions
+          For delivery: status timeline + courier context
+        -->
+        <div id="result-fulfillment"></div>
+
+        <!-- ── GREEN FARE IMPACT — secondary section ── -->
+        <div class="gf-impact-section" id="gf-impact-section">
+          <div class="gf-impact-label">
+            <svg width="12" height="14" viewBox="0 0 12 14" fill="none">
+              <path d="M6 0.5C3.5 0.5 1.5 2.5 1.5 5c0 1.5.9 3 2.3 4L6 13l2.2-4C9.6 8 10.5 6.5 10.5 5 10.5 2.5 8.5 0.5 6 0.5z" fill="#2E7D52"/>
+            </svg>
+            <span>Green Fare impact</span>
+          </div>
+          <div class="impact-cards-row">
+            <div class="impact-card">
+              <div class="impact-card-ico">🌱</div>
+              <div class="impact-card-val" id="result-co2">—</div>
+              <div class="impact-card-lbl">CO₂ saved</div>
+            </div>
+            <div class="impact-card">
+              <div class="impact-card-ico">♻️</div>
+              <div class="impact-card-val" id="result-plastic">—</div>
+              <div class="impact-card-lbl">Less plastic</div>
+            </div>
+            <div class="impact-card">
+              <div class="impact-card-ico">✦</div>
+              <div class="impact-card-val" id="result-pts">—</div>
+              <div class="impact-card-lbl">Points earned</div>
+            </div>
+          </div>
+          <p class="result-explanation" id="result-explanation"></p>
+        </div>
+
+        <!-- Points balance -->
+        <div class="result-pts-block">
+          <div class="pts-block-top">
+            <span class="pts-block-label">Your Green Points balance</span>
+            <span class="pts-block-total" id="result-pts-total">300 pts</span>
+          </div>
+          <div class="pts-track">
+            <div class="pts-track-fill" id="pts-track-fill" style="width:44%"></div>
+          </div>
+          <span class="pts-track-label">Next reward at 500 pts</span>
+        </div>
+
+        <button class="btn-continue" id="continue-btn">Continue browsing</button>
+        <div class="bottom-spacer"></div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         SCREEN 5: ROUTE COMPARISON
+    ============================================================ -->
+    <section class="screen hidden" id="screen-routes">
+      <div class="routes-confirm-bar" id="routes-confirm-bar">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <circle cx="7" cy="7" r="6" fill="#2E7D52"/>
+          <path d="M4 7l2.5 2.5 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span id="routes-confirm-text">Order confirmed · Ready in ~15 min · <strong>The Green Bowl</strong></span>
+      </div>
+      <button class="routes-back-btn" id="routes-back-btn" aria-label="Back">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M13 15.5L7.5 10 13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="routes-scroll">
+        <div class="routes-header">
+          <h2 class="routes-title">Choose a pickup route</h2>
+          <p class="routes-subtitle">Greener routes earn a larger discount.</p>
+          <div class="gf-score-def">
+            <svg width="12" height="14" viewBox="0 0 12 14" fill="none">
+              <path d="M6 0.5C3.5 0.5 1.5 2.5 1.5 5c0 1.5.9 3 2.3 4L6 13l2.2-4C9.6 8 10.5 6.5 10.5 5 10.5 2.5 8.5 0.5 6 0.5z" fill="#2E7D52"/>
+            </svg>
+            <span>GF score combines route mode, estimated emissions, and reward value.</span>
+          </div>
+        </div>
+        <div class="routes-address-row" id="routes-address-row">
+          <svg width="12" height="14" viewBox="0 0 12 14" fill="none">
+            <path d="M6 0C3.24 0 1 2.24 1 5c0 3.75 5 9 5 9s5-5.25 5-9c0-2.76-2.24-5-5-5zm0 6.75a1.75 1.75 0 110-3.5 1.75 1.75 0 010 3.5z" fill="#82807C"/>
+          </svg>
+          <span>Pickup at <a class="routes-address-link" id="routes-address-link" href="#" target="_blank" rel="noopener">350 Rhode Island St, SF</a></span>
+          <span class="routes-address-dist" id="routes-address-dist">0.4 mi away</span>
+        </div>
+        <div class="routes-cards" id="routes-cards"></div>
+        <div class="bottom-spacer-lg"></div>
+      </div>
+      <div class="routes-footer">
+        <div class="routes-footer-info">
+          <span class="routes-footer-label" id="routes-footer-label">Walk selected</span>
+          <span class="routes-footer-discount" id="routes-footer-discount">−$2.50 applied at checkout</span>
+        </div>
+        <button class="btn-head-out" id="head-out-btn">
+          Head out
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+  </div><!-- #app -->
+
+  <div class="toast hidden" id="toast">Item added to cart</div>
+
+</div><!-- .app-outer -->
+
+
+<!-- ============================================================
+     MAPS BOTTOM SHEET — iOS-style overlay
+============================================================ -->
+<div class="maps-overlay hidden" id="maps-overlay" role="dialog" aria-modal="true">
+  <div class="maps-sheet" id="maps-sheet">
+    <div class="maps-sheet-handle"></div>
+    <div class="maps-sheet-header">
+      <div class="maps-sheet-title">Open in Maps</div>
+      <div class="maps-sheet-sub">Get directions to <strong id="maps-dest-name">The Green Bowl</strong></div>
+    </div>
+    <div class="maps-apps">
+      <button class="maps-app-btn" id="apple-maps-btn">
+        <div class="maps-app-icon maps-app-icon--apple">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <circle cx="11" cy="11" r="8" fill="white" fill-opacity="0.2"/>
+            <path d="M11 4v1.5M11 16.5V18M4 11h1.5M16.5 11H18" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M8.5 8.5L10.2 10.2M13.5 13.5L11.8 11.8M13.5 8.5L11.8 10.2M8.5 13.5L10.2 11.8" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="11" cy="11" r="1.5" fill="white"/>
+          </svg>
+        </div>
+        <div class="maps-app-text">
+          <span class="maps-app-name">Apple Maps</span>
+          <span class="maps-app-note" id="apple-maps-mode-note">Walking directions</span>
+        </div>
+        <svg class="maps-app-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M5 2.5l5 4.5-5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <button class="maps-app-btn" id="google-maps-btn">
+        <div class="maps-app-icon maps-app-icon--google">
+          <svg width="18" height="24" viewBox="0 0 18 24" fill="none">
+            <path d="M9 0C4.03 0 0 4.03 0 9c0 6.75 9 15 9 15s9-8.25 9-15C18 4.03 13.97 0 9 0z" fill="#EA4335"/>
+            <circle cx="9" cy="9" r="3.5" fill="white"/>
+          </svg>
+        </div>
+        <div class="maps-app-text">
+          <span class="maps-app-name">Google Maps</span>
+          <span class="maps-app-note" id="google-maps-mode-note">Walking directions</span>
+        </div>
+        <svg class="maps-app-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M5 2.5l5 4.5-5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+    <button class="maps-cancel-btn" id="maps-cancel-btn">Maybe later</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
